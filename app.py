@@ -5,9 +5,9 @@ import plotly.express as px
 # 1. भाषा चुनने का बटन
 lang = st.radio("Select Language / भाषा चुनें / भाषा निवडा:", ("हिंदी", "मराठी", "English"), horizontal=True)
 
-# 2. तीनों भाषाओं की सेटिंग (नया नाम: Focus On Light Bill Bachat)
+# 2. तीनों भाषाओं की सेटिंग (छोटा हेडिंग साइज़ 24px)
 if lang == "हिंदी":
-    st.title("⚡ फोकस ऑन लाईट बिल बचत (Focus On Light Bill Bachat)")
+    st.markdown("<h2 style='font-size: 24px; margin-bottom: 5px;'>⚡ फोकस ऑन लाईट बिल बचत (Focus On Light Bill Bachat)</h2>", unsafe_allow_html=True)
     sub_head = "अपने घर के उपकरणों का इस्तेमाल चुनें:"
     lbl_fan, lbl_bulb, lbl_fridge = "सीलिंग फैन (75W)", "LED बल्ब (20W)", "फ्रिज (150W)"
     ac_type_txt, lbl_ac = "AC का प्रकार चुनें:", "1.5 Ton AC"
@@ -17,8 +17,11 @@ if lang == "हिंदी":
     daily_txt, unit_txt, bill_txt = "रोज़ की यूनिट", "मासिक यूनिट (30 दिन)", "अनुमानित बिजली बिल"
     chart_head, tip_head = "📊 किस उपकरण से कितनी बिजली खर्च हुई?", "💡 आपके लिए स्मार्ट बचत सुझाव"
     save_msg = "🌟 **बचत का उपाय:** अगर आप **{app}** का इस्तेमाल थोड़ा कम कर दें, तो महीने के लगभग **₹ {saved}** बचा सकते हैं!"
+    aff_head = "🛒 बिजली बचाने वाले बेस्ट उपकरण (Recommended Energy Savers)"
+    solar_head = "☀️ आपका बिजली बिल ₹2,500 से ज़्यादा है! सोलर लगवाकर बिल ₹0 करें"
+    solar_desc = "PM सूर्य घर योजना के तहत घर की छत पर सोलर लगवाएं और सरकारी सब्सिडी पाएं।"
 elif lang == "मराठी":
-    st.title("⚡ फोकस ऑन लाईट बिल बचत (Focus On Light Bill Bachat)")
+    st.markdown("<h2 style='font-size: 24px; margin-bottom: 5px;'>⚡ फोकस ऑन लाईट बिल बचत (Focus On Light Bill Bachat)</h2>", unsafe_allow_html=True)
     sub_head = "तुमच्या घरातील उपकरणांचा वापर निवडा:"
     lbl_fan, lbl_bulb, lbl_fridge = "सीलिंग फॅन / पंखा (75W)", "LED बल्ब (20W)", "फ्रीज (150W)"
     ac_type_txt, lbl_ac = "AC चा प्रकार निवडा:", "1.5 Ton AC"
@@ -28,8 +31,11 @@ elif lang == "मराठी":
     daily_txt, unit_txt, bill_txt = "दररोजचे युनिट", "मासिक युनिट (30 दिवस)", "अंदाजे वीज बिल"
     chart_head, tip_head = "📊 कोणत्या उपकरणाने किती वीज वापरली?", "💡 तुमच्यासाठी स्मार्ट बचत टिप्स"
     save_msg = "🌟 **बचतीचा उपाय:** जर तुम्ही **{app}** चा वापर थोडा कमी केला, तर महिन्याला अंदाजे **₹ {saved}** वाचवू शकता!"
+    aff_head = "🛒 वीज वाचवणारी सर्वोत्तम उपकरणे (Energy Saving Products)"
+    solar_head = "☀️ तुमचे वीज बिल ₹2,500 पेक्षा जास्त आहे! सोलर बसवून बिल ₹0 करा"
+    solar_desc = "PM सूर्य घर योजनेअंतर्गत घराच्या छतावर सोलर बसवा आणि सरकारी सबसिडी मिळवा."
 else:
-    st.title("⚡ Focus On Light Bill Bachat")
+    st.markdown("<h2 style='font-size: 24px; margin-bottom: 5px;'>⚡ Focus On Light Bill Bachat</h2>", unsafe_allow_html=True)
     sub_head = "Select your home appliance usage:"
     lbl_fan, lbl_bulb, lbl_fridge = "Ceiling Fan (75W)", "LED Bulb (20W)", "Refrigerator (150W)"
     ac_type_txt, lbl_ac = "Select AC Type:", "1.5 Ton AC"
@@ -39,6 +45,9 @@ else:
     daily_txt, unit_txt, bill_txt = "Daily Units", "Monthly Units (30 Days)", "Estimated Bill"
     chart_head, tip_head = "📊 Appliance-wise Electricity Consumption", "💡 Smart Saving Suggestion for You"
     save_msg = "🌟 **Saving Tip:** Reducing **{app}** usage slightly can save you around **₹ {saved}/month**!"
+    aff_head = "🛒 Best Power-Saving Appliances (Upgrade & Save)"
+    solar_head = "☀️ Your Bill is Above ₹2,500! Cut It to ₹0 with Rooftop Solar"
+    solar_desc = "Install Rooftop Solar under PM Surya Ghar Yojana & get government subsidy."
 
 st.subheader(sub_head)
 
@@ -110,7 +119,29 @@ if total_units > 0:
     if money_saved > 0:
         st.success(save_msg.format(app=top_row["Appliance"], saved=f"{money_saved:,.2f}"))
 
-# 7. प्रोफेशनल डेवलपर फुटर (Golden Yellow Name)
+    # 7. सोलर पैनल लीड कार्ड (₹2,500 से ज़्यादा बिल पर)
+    if bill >= 2500:
+        st.markdown("---")
+        st.warning(f"### {solar_head}")
+        st.write(solar_desc)
+        whatsapp_link = "https://wa.me."
+        st.link_button("📲 WhatsApp पर फ्री सोलर सलाह लें (Free Consultation)", whatsapp_link)
+
+    # 8. एफिलिएट प्रोडक्ट सुझाव
+    st.markdown("---")
+    st.subheader(aff_head)
+    aff1, aff2, aff3 = st.columns(3)
+    with aff1:
+        st.info("**🌀 BLDC Ceiling Fan (28W)**\n\nसामान्य पंखे से 60% कम बिजली खपत।")
+        st.link_button("Amazon पर कीमत देखें 👉", "https://amazon.in")
+    with aff2:
+        st.info("**❄️ 5-Star Inverter AC**\n\nसाल भर में ₹4,000+ की बिजली बचत।")
+        st.link_button("Amazon पर कीमत देखें 👉", "https://amazon.in")
+    with aff3:
+        st.info("**🔌 Smart Energy Meter Plug**\n\nकिसी भी उपकरण की लाइव यूनिट चेक करें।")
+        st.link_button("Amazon पर कीमत देखें 👉", "https://amazon.in")
+
+# 9. प्रोफेशनल डेवलपर फुटर
 st.markdown("---")
 st.markdown(
     """
@@ -121,3 +152,4 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
