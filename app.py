@@ -152,4 +152,16 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-
+# 8. Product Checkout Cards (Affiliate Links)
+    st.markdown("---")
+    st.subheader(aff_head)
+    aff1, aff2, aff3 = st.columns(3)
+    with aff1:
+        st.info("**🌀  Ceiling Fan (28W)**\n\nसामान्य पंखे से 60% कम बिजली खपत।")
+        st.link_button("Amazon पर कीमत देखें 👉", " ")
+    with aff2:
+        st.info("**❄️ 5-Star Inverter AC**\n\nसाल भर में ₹4,000+ की बिजली बचत।")
+        st.link_button("Amazon पर कीमत देखें 👉", " ")
+    with aff3:
+        st.info("**🔌 Smart Energy Meter Plug**\n\nकिसी भी उपकरण की लाइव यूनिट चेक करें।")
+        st.link_button("Amazon पर कीमत देखें 👉", " ")
