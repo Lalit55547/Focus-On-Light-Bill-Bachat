@@ -5,7 +5,7 @@ import plotly.express as px
 # 1. भाषा चुनने का बटन
 lang = st.radio("Select Language / भाषा चुनें / भाषा निवडा:", ("हिंदी", "मराठी", "English"), horizontal=True)
 
-# 2. तीनों भाषाओं की सेटिंग (छोटा हेडिंग साइज़ 24px)
+# 2. तीनों भाषाओं की सेटिंग
 if lang == "हिंदी":
     st.markdown("<h2 style='font-size: 24px; margin-bottom: 5px;'>⚡ फोकस ऑन लाईट बिल बचत (Focus On Light Bill Bachat)</h2>", unsafe_allow_html=True)
     sub_head = "अपने घर के उपकरणों का इस्तेमाल चुनें:"
@@ -152,17 +152,3 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-", " ")
-    # 8. एफिलिएट प्रोडक्ट सुझाव
-    st.markdown("---")
-    st.subheader(aff_head)
-    aff1, aff2, aff3 = st.columns(3)
-    with aff1:
-        st.info("**🌀 BLDC Ceiling Fan (28W)**\n\nसामान्य पंखे से 60% कम बिजली खपत।")
-        st.link_button("Amazon पर कीमत देखें 👉", "https://amazon.in")
-    with aff2:
-        st.info("**❄️ 5-Star Inverter AC**\n\nसाल भर में ₹4,000+ की बिजली बचत।")
-        st.link_button("Amazon पर कीमत देखें 👉", "https://amazon.in")
-    with aff3:
-        st.info("**🔌 Smart Energy Meter Plug**\n\nकिसी भी उपकरण की लाइव यूनिट चेक करें।")
-        st.link_button("Amazon पर कीमत देखें 👉", "https://amazon.in")
