@@ -153,8 +153,8 @@ st.markdown(
     unsafe_allow_html=True
 )
 # 8. Product Checkout Cards (Affiliate Links)
-    st.markdown("---")
-    st.subheader(aff_head)
+st.markdown("---")
+st.subheader(aff_head)
     aff1, aff2, aff3 = st.columns(3)
     with aff1:
         st.info("**🌀  Ceiling Fan (28W)**\n\nसामान्य पंखे से 60% कम बिजली खपत।")
